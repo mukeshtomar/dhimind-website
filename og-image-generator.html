@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DhiMind OG Image Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f0f0f0;
+        }
+
+        .instructions {
+            max-width: 800px;
+            margin: 0 auto 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .og-image {
+            width: 1200px;
+            height: 630px;
+            margin: 0 auto;
+            position: relative;
+            background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .og-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 80px;
+            color: #fdfbf7;
+        }
+
+        .og-badge {
+            display: inline-block;
+            background: rgba(45, 212, 191, 0.2);
+            border: 1px solid #2dd4bf;
+            color: #2dd4bf;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .og-title {
+            font-family: Georgia, serif;
+            font-size: 72px;
+            font-weight: 400;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .og-tagline {
+            font-size: 32px;
+            font-weight: 300;
+            margin: 0 0 30px 0;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .og-domain {
+            font-size: 24px;
+            font-weight: 500;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+
+        /* Background Pattern */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.08;
+            z-index: 1;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: #fdfbf7;
+        }
+
+        .circle-1 { width: 300px; height: 300px; top: -100px; right: -50px; opacity: 0.15; }
+        .circle-2 { width: 200px; height: 200px; bottom: -50px; left: -30px; opacity: 0.1; }
+        .circle-3 { width: 150px; height: 150px; top: 40%; right: 10%; opacity: 0.08; }
+        .circle-4 { width: 100px; height: 100px; bottom: 20%; right: 40%; opacity: 0.12; }
+
+        .accent-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #2dd4bf 0%, #fbbf24 100%);
+            z-index: 3;
+        }
+
+        button {
+            margin: 20px auto;
+            display: block;
+            padding: 12px 32px;
+            background: #0a1628;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3a5f;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h1>OG Image Generator for DhiMind</h1>
+        <p><strong>Instructions:</strong></p>
+        <ol>
+            <li>Take a screenshot of the image below (1200x630px)</li>
+            <li>Save it as <code>og-image.jpg</code> or <code>og-image.png</code></li>
+            <li>Upload it to your website's root directory</li>
+        </ol>
+        <p><strong>Easy Methods:</strong></p>
+        <ul>
+            <li><strong>Mac:</strong> Press <code>Cmd + Shift + 4</code>, then press <code>Space</code> to capture the box below</li>
+            <li><strong>Windows:</strong> Use Snipping Tool or <code>Win + Shift + S</code></li>
+            <li><strong>Browser DevTools:</strong> Right-click the image → Inspect → Click "Capture node screenshot"</li>
+        </ul>
+        <button onclick="downloadImage()">📸 Download as Image (Experimental)</button>
+    </div>
+
+    <div class="og-image" id="og-image">
+        <div class="bg-pattern">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+            <div class="circle circle-4"></div>
+        </div>
+
+        <div class="og-content">
+            <div class="og-badge">AI Solutions • Digital Transformation</div>
+            <h1 class="og-title">DhiMind</h1>
+            <p class="og-tagline">Where Insight Becomes Intelligence</p>
+            <div class="og-domain">dhimindtech.com</div>
+        </div>
+
+        <div class="accent-line"></div>
+    </div>
+
+    <script>
+        async function downloadImage() {
+            const element = document.getElementById('og-image');
+
+            try {
+                // Try using html2canvas if available
+                if (typeof html2canvas !== 'undefined') {
+                    const canvas = await html2canvas(element, {
+                        width: 1200,
+                        height: 630,
+                        scale: 2
+                    });
+
+                    canvas.toBlob((blob) => {
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'og-image.png';
+                        a.click();
+                    });
+                } else {
+                    alert('Please install html2canvas library or take a screenshot manually.\n\n' +
+                          'To use automatic download:\n' +
+                          '1. Open browser console (F12)\n' +
+                          '2. Run: const script = document.createElement("script"); script.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; document.head.appendChild(script);\n' +
+                          '3. Wait 2 seconds, then click the button again');
+                }
+            } catch (error) {
+                alert('Automatic download failed. Please take a screenshot manually using:\n' +
+                      '- Mac: Cmd + Shift + 4, then Space\n' +
+                      '- Windows: Snipping Tool\n' +
+                      '- Browser: Right-click → Inspect → Capture node screenshot');
+            }
+        }
+    </script>
+</body>
+</html>

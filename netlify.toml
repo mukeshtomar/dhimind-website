@@ -1,0 +1,63 @@
+# Netlify Configuration for DhiMind Website
+
+[build]
+  publish = "."
+  command = "echo 'No build command needed for static site'"
+
+# Redirect rules
+[[redirects]]
+  from = "/*"
+  to = "/dhimind-website.html"
+  status = 200
+  force = false
+
+# Make index.html the default
+[[redirects]]
+  from = "/"
+  to = "/dhimind-website.html"
+  status = 200
+
+# Headers for security and performance
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Enable Netlify Forms (alternative to Web3Forms)
+# Uncomment if you want to use Netlify Forms instead
+# [build.processing]
+#   skip_processing = false
